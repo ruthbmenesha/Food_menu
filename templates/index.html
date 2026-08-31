@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<title>Gebeta Ethiopian Restaurant - Menu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+<script src="{{ url_for('static', filename='js/script.js')}}"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Gebeta Restaurant</h1>
+    <p>Delicious homemade Ethiopian food</p>
+    <div class="current-time">
+      <p id="current-time"></p>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">Our Menu</h2>
+    <div style="height:20px"></div>
+    <input type="text" id="myInput"oninput="searchfood()" placeholder="Search for dishes..", class="search-input">
+    <div style="height:20px"></div>
+    <div class="menu-container"></div>
+    <div style="height:40px;"></div>
+    <div class="order-summary" id="order-summary">
+      <h3>Order summary</h3>
+      <div class="total"><p id="order-count">Orders: 0</p>
+        <div style="height: 10px;"></div>
+      <p id="order-total">Total: 0 birr</p>
+    </div>
+      
+      <div id="order-items" class="order-items">No items yet.</div>
+      <button class="send-order" onclick="confirmOrder()">Send</button>
+    </div>
+    <div style="height: 30px;"></div>
+    <div class="orders-card">
+      <h3>Your Orders</h3>
+      <p>Review your current selections anytime.</p>
+    </div>
+
+    <div style="height: 30px;"></div>
+    <div class="orders-card">
+      <h3>Track Your Order</h3>
+      <p>Enter the order number you were given when you placed your order.</p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px;">
+        <input type="text" id="track-order-id" placeholder="Order ID" style="max-width:150px; padding:8px; border:1px solid #d8c3a5; border-radius:5px;">
+        <button class="send-order" onclick="trackOrder()">Look Up</button>
+      </div>
+      <div id="track-result" style="margin-top:15px;"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Thanks for visiting Gebeta</p>
+    <p style="margin-top:8px;"><a href="/admin/login-page" style="color:#d8c3a5; font-size:12px;">Admin Login</a></p>
+  </footer>
+
+</body>
+</html>

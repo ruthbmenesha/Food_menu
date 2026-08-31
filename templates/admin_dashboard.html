@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard - Gebeta</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  .dash-wrap { max-width: 1100px; margin: 30px auto; padding: 0 15px; }
+  .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .dash-top h1 { color: #c0392b; }
+  #logout-btn { background: #c0392b; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; }
+
+  .dash-section { background: white; border: 1px solid #e0d6c8; border-radius: 10px; padding: 20px; margin-bottom: 30px; }
+  .dash-section h2 { color: #4e3e38; margin-bottom: 15px; font-size: 18px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #e0d6c8; padding: 8px; text-align: left; font-size: 13.5px; vertical-align: top; }
+  th { background: #4e3e38; color: white; }
+
+  .status-Pending { color: #b7791f; font-weight: bold; }
+  .status-Cancelled { color: #c0392b; font-weight: bold; }
+  .status-Completed { color: #27ae60; font-weight: bold; }
+
+  .row-actions button { margin-right: 5px; padding: 5px 10px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 12px; }
+  .cancel-btn { background: #b7791f; }
+  .complete-btn { background: #27ae60; }
+  .delete-btn { background: #c0392b; }
+  .edit-btn { background: #4e3e38; }
+
+  .inline-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; align-items: end; }
+  .inline-form div { display: flex; flex-direction: column; }
+  .inline-form label { font-size: 12px; color: #4e3e38; margin-bottom: 3px; }
+  .inline-form input, .inline-form select { padding: 6px; border: 1px solid #d8c3a5; border-radius: 5px; }
+  .inline-form button { background: #27ae60; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; height: 34px; }
+
+  #dash-message { margin-bottom: 15px; font-size: 14px; }
+  #dash-message.error { color: #c0392b; }
+  #dash-message.success { color: #27ae60; }
+</style>
+</head>
+<body>
+
+  <div class="dash-wrap">
+    <div class="dash-top">
+      <h1>Admin Dashboard</h1>
+      <div>
+        <span id="admin-username"></span>
+        <button id="logout-btn">Log Out</button>
+      </div>
+    </div>
+
+    <p id="dash-message"></p>
+
+    <div class="dash-section">
+      <h2>Orders</h2>
+      <table id="orders-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Customer</th><th>Items</th><th>Qty</th><th>Total</th><th>Date</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+
+      <div class="inline-form">
+        <div>
+          <label>Customer</label>
+          <input type="text" id="new-order-customer" placeholder="Guest">
+        </div>
+        <div>
+          <label>Food Item</label>
+          <select id="new-order-food"></select>
+        </div>
+        <div>
+          <label>Quantity</label>
+          <input type="number" id="new-order-qty" value="1" min="1">
+        </div>
+        <button id="add-order-btn">Add Order</button>
+      </div>
+    </div>
+
+    <div class="dash-section">
+      <h2>Menu Items</h2>
+      <table id="menu-table">
+        <thead>
+          <tr><th>Name</th><th>Price</th><th>Description</th><th>Image</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="menu-body"></tbody>
+      </table>
+
+      <div class="inline-form">
+        <div>
+          <label>Name</label>
+          <input type="text" id="new-item-name">
+        </div>
+        <div>
+          <label>Price</label>
+          <input type="number" id="new-item-price" min="0">
+        </div>
+        <div>
+          <label>Description</label>
+          <input type="text" id="new-item-desc">
+        </div>
+        <div>
+          <label>Image path</label>
+          <input type="text" id="new-item-image" placeholder="/static/images/3.jpg">
+        </div>
+        <button id="add-item-btn">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+</body>
+</html>

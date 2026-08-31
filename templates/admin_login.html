@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login - Gebeta</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  .login-wrap {
+    max-width: 380px; margin: 90px auto; padding: 30px;
+    background: white; border: 1px solid #e0d6c8; border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  .login-wrap h1 { color: #c0392b; font-size: 22px; margin-bottom: 20px; text-align: center; }
+  .login-wrap label { display: block; margin-top: 14px; font-size: 14px; color: #4e3e38; }
+  .login-wrap input {
+    width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #d8c3a5; border-radius: 5px;
+  }
+  .login-wrap button {
+    margin-top: 22px; width: 100%; background: #27ae60; color: white; border: none;
+    padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 15px;
+  }
+  #login-error {
+    margin-top: 14px; color: #c0392b; font-size: 14px; text-align: center; display: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="login-wrap">
+    <h1>Admin Login</h1>
+
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input type="text" id="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Log In</button>
+    </form>
+
+    <p id="login-error"></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/admin_login.js') }}"></script>
+</body>
+</html>
